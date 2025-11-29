@@ -1,0 +1,16 @@
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+{% block title %}
+<h1>{{ post.title|censor }}</h1>
+{% endblock title %}
+<br>
+{% block content %}
+    <h3>Автор {{ post.author.user }}</h3>
+
+    {{ post.creation_time|date:'d M Y'}}
+    <br>
+    {{ post.text|censor }}
+
+{% endblock content %}

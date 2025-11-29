@@ -1,0 +1,19 @@
+{% extends 'flatpages/default.html'%}
+
+{% load custom_filters %}
+
+{% block title %}
+    <h2>Всего новостей {{ posts|length }}</h2>
+    <hr>
+{% endblock title %}
+
+{% block content %}
+    {% for post in posts %}
+        {{ post.title|censor }}
+        {{ post.creation_time|date:'d M Y' }}
+        {{ post.text|truncatechars:20|censor }}
+        <br>
+    {% endfor %}
+
+{% endblock content %}
+
